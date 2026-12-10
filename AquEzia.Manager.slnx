@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AquEzia.Domain/AquEzia.Domain.csproj" />
+    <Project Path="src/AquEzia.Shell/AquEzia.Shell.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AquEzia.Domain.Tests/AquEzia.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
