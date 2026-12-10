@@ -40,4 +40,4 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "v0.1.${{ github.run_number }}" installer/Output/*.exe --title "AQUEZIA Manager 0.1.${{ github.run_number }}" --notes "Version de test (etape 1.0 : squelette et ecran de connexion)."
+        run: |gh release create "v0.1.${{ github.run_number }}" installer/Output/*.exe --title "AQUEZIA Manager 0.1.${{ github.run_number }}" --notes "Version de test - etape 1.0"
