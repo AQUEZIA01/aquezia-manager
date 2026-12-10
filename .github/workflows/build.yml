@@ -1,0 +1,43 @@
+name: Construire l'installateur
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Tests automatiques
+        run: dotnet test tests/AquEzia.Domain.Tests/AquEzia.Domain.Tests.csproj -c Release
+
+      - name: Publication du logiciel
+        run: dotnet publish src/AquEzia.Shell/AquEzia.Shell.csproj -c Release -r win-x64 --self-contained true -p:Version=0.1.${{ github.run_number }} -o publish
+
+      - name: Installation d'Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Creation de l'installateur
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DAppVersion=0.1.${{ github.run_number }} installer\aquezia.iss'
+
+      - name: Conserver l'installateur
+        uses: actions/upload-artifact@v4
+        with:
+          name: installateur
+          path: installer/Output/*.exe
+
+      - name: Publier dans Releases
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v0.1.${{ github.run_number }}" installer/Output/*.exe --title "AQUEZIA Manager 0.1.${{ github.run_number }}" --notes "Version de test (etape 1.0 : squelette et ecran de connexion)."
